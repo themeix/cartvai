@@ -247,14 +247,22 @@
 						detail: data
 					}));
 
+					// Determine if mini cart should auto open
+					var shouldAutoOpen = (window.cartvaiMiniCart && window.cartvaiMiniCart.autoOpen !== undefined)
+						? Boolean(window.cartvaiMiniCart.autoOpen)
+						: (window.cartvaiFrontend && window.cartvaiFrontend.miniCartAutoOpen !== undefined
+							? Boolean(window.cartvaiFrontend.miniCartAutoOpen)
+							: true);
+					data.openMiniCart = shouldAutoOpen;
+
 					// If Cartvai mini cart sidebar exists, trigger it to refresh
 					if (window.jQuery && window.jQuery.fn.trigger) {
 						window.jQuery(document).trigger('cartvai:item_added_to_cart', [data]);
 					}
 
 					if (typeof window.cartvaiRefreshMiniCart === 'function') {
-						window.cartvaiRefreshMiniCart(true);
-					} else if (typeof window.cartvaiOpenMiniCart === 'function') {
+						window.cartvaiRefreshMiniCart(shouldAutoOpen, data);
+					} else if (shouldAutoOpen && typeof window.cartvaiOpenMiniCart === 'function') {
 						window.cartvaiOpenMiniCart();
 					}
 				} else {
