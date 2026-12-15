@@ -2,6 +2,7 @@
   "theme_settings": {
     "header_style": "megastore",
     "footer_style": "ecommerce",
+    "brand_tagline_enabled": false,
     "primary_color": "#2563eb",
     "primary_hover": "#1d4ed8",
     "primary_light": "#eff6ff",
@@ -33,6 +34,7 @@
     "cartvai_border_color": "#e2e8f0",
     "cartvai_surface_color": "#ffffff",
     "cartvai_header_style": "megastore",
-    "cartvai_footer_style": "ecommerce"
+    "cartvai_footer_style": "ecommerce",
+    "cartvai_brand_tagline_enabled": false
   }
 }

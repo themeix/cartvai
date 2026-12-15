@@ -502,11 +502,9 @@ class CARTVAI_Theme_Demo_Importer {
 	 */
 	private static function step_import_pages() {
 		$home_html_file         = get_template_directory() . '/inc/demo-data/home.html';
-		$funnel_html_file       = get_template_directory() . '/inc/demo-data/funnel.html';
 		$food_landing_html_file = get_template_directory() . '/inc/demo-data/food-landing-1.html';
 
 		$home_content         = file_exists( $home_html_file ) ? file_get_contents( $home_html_file ) : '';
-		$funnel_content       = file_exists( $funnel_html_file ) ? file_get_contents( $funnel_html_file ) : '[cartvai id="1"]';
 		$food_landing_content = file_exists( $food_landing_html_file ) ? file_get_contents( $food_landing_html_file ) : '';
 
 		// 1. Home Page
@@ -549,15 +547,7 @@ class CARTVAI_Theme_Demo_Importer {
 			'default'
 		);
 
-		// 6. Demo Funnel Page
-		$funnel_id = self::get_or_create_page(
-			'Exclusive Special Offer – Demo Funnel',
-			'demo-funnel',
-			$funnel_content,
-			'templates/template-full-width.php'
-		);
-
-		// 7. Food Landing 1 Page
+		// 6. Food Landing 1 Page
 		$food_landing_id = self::get_or_create_page(
 			'Food Landing 1',
 			'food-landing-1',
@@ -565,7 +555,7 @@ class CARTVAI_Theme_Demo_Importer {
 			'templates/template-canvas.php'
 		);
 
-		// 8. My Account Page
+		// 7. My Account Page
 		$account_id = self::get_or_create_page(
 			'My Account',
 			'my-account',
@@ -582,7 +572,6 @@ class CARTVAI_Theme_Demo_Importer {
 				'cart_id'         => $cart_id,
 				'checkout_id'     => $checkout_id,
 				'thank_you_id'    => $thank_you_id,
-				'funnel_id'       => $funnel_id,
 				'food_landing_id' => $food_landing_id,
 				'account_id'      => $account_id,
 			),
@@ -638,7 +627,7 @@ class CARTVAI_Theme_Demo_Importer {
 					array(
 						'taxonomy'   => 'cartvai_product_cat',
 						'hide_empty' => false,
-						'number'     => 6,
+						'number'     => 5,
 					)
 				);
 
@@ -656,18 +645,6 @@ class CARTVAI_Theme_Demo_Importer {
 						);
 					}
 				}
-
-				// Demo Funnel Link
-				wp_update_nav_menu_item(
-					$menu_id,
-					0,
-					array(
-						'menu-item-title'  => esc_html__( 'Special Deals ⚡', 'cartvai' ),
-						'menu-item-url'    => home_url( '/demo-funnel/' ),
-						'menu-item-status' => 'publish',
-						'menu-item-type'   => 'custom',
-					)
-				);
 
 				// Food Landing Link
 				wp_update_nav_menu_item(
